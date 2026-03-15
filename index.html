@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chinese SaaS Industry Ecosystem Map 2025–2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --bg: #050710;
+      --bg-alt: #0b0f1f;
+      --accent: #4f8cff;
+      --accent-soft: rgba(79, 140, 255, 0.25);
+      --accent-2: #ff6f61;
+      --text-main: #f5f7ff;
+      --text-muted: #a1a6c5;
+      --card-bg: rgba(14, 20, 40, 0.96);
+      --border-subtle: rgba(120, 135, 180, 0.25);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 24px 70px rgba(0, 0, 0, 0.6);
+      --grad-1: radial-gradient(circle at 0 0, #4f8cff33, transparent 60%);
+      --grad-2: radial-gradient(circle at 100% 100%, #ff6f6133, transparent 60%);
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.28s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 16px;
+      background:
+        radial-gradient(circle at 10% -10%, #4f8cff22 0, transparent 45%),
+        radial-gradient(circle at 100% 120%, #ff6f6122 0, transparent 45%),
+        linear-gradient(145deg, #02030a, #010109 60%, #050b18 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -200px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(111, 177, 255, 0.25), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(255, 111, 97, 0.25), transparent 55%);
+      opacity: 0.6;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* 顶部导航 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(3, 6, 20, 0.9), transparent);
+      padding-bottom: 10px;
+      margin-bottom: 8px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 12px;
+      background: conic-gradient(from 160deg, #4f8cff, #ff6f61, #4f8cff);
+      padding: 2px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+    }
+
+    .brand-mark-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 20%, #fff, #111931);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-text span:first-child {
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      font-size: 15px;
+      text-transform: uppercase;
+      color: #e5ecff;
+    }
+
+    .brand-text span:last-child {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-pill {
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(132, 153, 210, 0.35);
+      padding: 6px 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: radial-gradient(circle at 0 0, rgba(79,140,255,0.07), transparent 55%);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .nav-pill span.key {
+      color: rgba(230, 237, 255, 0.85);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(94, 117, 191, 0.4);
+    }
+
+    .nav-pill:hover {
+      border-color: rgba(160, 184, 255, 0.95);
+      color: #fdfdff;
+      background: radial-gradient(circle at 0 0, rgba(79,140,255,0.2), transparent 60%);
+      transform: translateY(-1px);
+    }
+
+    /* Hero 区域 */
+    .hero {
+      margin-top: 18px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.7fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero main-title {
+      display: block;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .title {
+      font-size: 40px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .title span.highlight {
+      background: linear-gradient(120deg, #89b4ff, #ffb3a5);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 440px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .metric-chip {
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(132, 153, 210, 0.4);
+      background: radial-gradient(circle at 0 0, rgba(79, 140, 255, 0.22), transparent 55%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .metric-chip span.label {
+      color: var(--text-muted);
+    }
+
+    .metric-chip span.value {
+      font-weight: 600;
+      color: #fefeff;
+    }
+
+    .metric-chip span.pill {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(2, 12, 43, 0.9);
+      border: 1px solid rgba(125, 148, 222, 0.8);
+      color: #e3e7ff;
+    }
+
+    .hero-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary, .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform var(--transition-med), box-shadow var(--transition-med), background var(--transition-med), color var(--transition-med);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f8cff, #ff6f61);
+      color: #ffffff;
+      box-shadow: 0 14px 32px rgba(9, 16, 48, 0.8);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) translateZ(0);
+      box-shadow: 0 18px 40px rgba(9, 16, 48, 0.95);
+    }
+
+    .btn-ghost {
+      background: rgba(6, 11, 31, 0.7);
+      color: var(--text-muted);
+      border: 1px solid rgba(119, 141, 205, 0.6);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(14, 21, 46, 0.95);
+      color: #ecf0ff;
+      transform: translateY(-1px) translateZ(0);
+    }
+
+    .hero-right {
+      position: relative;
+      padding: 18px 16px 18px;
+      border-radius: calc(var(--radius-lg) + 4px);
+      background: radial-gradient(circle at 0 0, rgba(79, 140, 255, 0.4), transparent 55%), radial-gradient(circle at 100% 100%, rgba(255, 111, 97, 0.38), transparent 55%), linear-gradient(145deg, rgba(6, 8, 26, 0.98), rgba(7, 9, 30, 0.98));
+      border: 1px solid rgba(135, 156, 220, 0.65);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(120deg, rgba(200, 213, 255, 0.13) 1px, transparent 0), linear-gradient(210deg, rgba(200, 213, 255, 0.07) 1px, transparent 0);
+      background-size: 18px 18px;
+      mask-image: radial-gradient(circle at 0 0, black, transparent 60%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-chart-shell {
+      position: relative;
+      border-radius: 16px;
+      background: rgba(7, 9, 30, 0.96);
+      padding: 12px 12px 8px;
+      border: 1px solid rgba(141, 160, 230, 0.65);
+      box-shadow: 0 18px 40px rgba(3, 6, 20, 0.95);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+
+    .hero-chart-title {
+      font-size: 12px;
+      color: #e9edff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-chart-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-chart-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(12, 18, 42, 0.95);
+      border: 1px solid rgba(121, 142, 214, 0.7);
+    }
+
+    .hero-chart-tab {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .hero-chart-tab.active {
+      background: linear-gradient(135deg, #4f8cff, #ff6f61);
+      color: #fff;
+      transform: translateY(-0.5px);
+    }
+
+    .hero-chart-footnote {
+      margin-top: 4px;
+      font-size: 10px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .hero-chart-footnote span.badge {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(23, 32, 78, 0.95);
+      border: 1px solid rgba(133, 150, 226, 0.9);
+      color: #e6edff;
+      white-space: nowrap;
+    }
+
+    /* 区块公共样式 */
+    section {
+      margin-bottom: 26px;
+      scroll-margin-top: 70px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .section-headline {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .section-tag {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(144, 164, 226, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(79, 140, 255, 0.18), transparent 55%);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: radial-gradient(circle at 0 0, rgba(79, 140, 255, 0.13), transparent 55%), radial-gradient(circle at 100% 100%, rgba(255, 111, 97, 0.2), transparent 60%), rgba(5, 9, 23, 0.98);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 14px 13px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: conic-gradient(from 160deg, rgba(79,140,255,0.2), rgba(255,111,97,0.0), rgba(255,111,97,0.2), rgba(79,140,255,0.0));
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 0.35;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 4px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(129, 148, 213, 0.6);
+      background: rgba(7, 11, 32, 0.9);
+      color: #dbe3ff;
+      white-space: nowrap;
+    }
+
+    .score-pill {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(146, 168, 238, 0.85);
+      background: linear-gradient(135deg, rgba(79,140,255,0.2), rgba(0,0,0,0.1));
+      color: #f4f6ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .score-pill span.value {
+      font-weight: 600;
+    }
+
+    .score-pill span.trend {
+      font-size: 9px;
+      color: #9ee0b4;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .score-pill span.trend.down {
+      color: #ff9fa1;
+    }
+
+    .small-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 图表容器 */
+    .chart-card {
+      background: rgba(5, 8, 24, 0.96);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(130, 150, 220, 0.6);
+      padding: 10px 10px 12px;
+      box-shadow: 0 16px 38px rgba(1, 4, 18, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .chart-card-title {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e8edff;
+    }
+
+    .chart-card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chart-legend {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* 交互列表区 */
+    .info-list {
+      list-style: none;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .info-list li {
+      margin-bottom: 3px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .info-bullet {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(125, 144, 217, 0.9);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    /* 交互标签切换 */
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .toggle-btn {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(135, 155, 224, 0.6);
+      background: rgba(6, 10, 28, 0.9);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .toggle-btn.active {
+      background: linear-gradient(135deg, #4f8cff, #ff6f61);
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    /* 底部总结 */
+    .footer-note {
+      margin-top: 30px;
+      padding: 16px 14px 14px;
+      border-radius: var(--radius-lg);
+      border: 1px dashed rgba(132, 151, 214, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(79, 140, 255, 0.12), transparent 55%), rgba(4, 7, 21, 0.96);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .footer-note strong {
+      color: #e9edff;
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      main {
+        padding-inline: 16px;
+      }
+      .section-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-inner {
+        padding-inline: 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .title {
+        font-size: 24px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark"><div class="brand-mark-inner"></div></div>
+        <div class="brand-text">
+          <span>Chinese SaaS</span>
+          <span>Industry Ecosystem Map · 2025–2026</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-pill" data-scroll="#macro">
+          <span class="key">1</span> 宏观周期
+        </button>
+        <button class="nav-pill" data-scroll="#ecosystem">
+          <span class="key">2</span> 生态结构
+        </button>
+        <button class="nav-pill" data-scroll="#profit">
+          <span class="key">3</span> 利润迁移
+        </button>
+        <button class="nav-pill" data-scroll="#energy">
+          <span class="key">4</span> 资金/能量流
+        </button>
+        <button class="nav-pill" data-scroll="#info">
+          <span class="key">5</span> 信息优势
+        </button>
+        <button class="nav-pill" data-scroll="#nodes">
+          <span class="key">6</span> 价值节点
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Industry Ecosystem Map · 2025–2026</div>
+        <div class="title">
+          Chinese SaaS<br />
+          <span class="highlight">Industry Ecosystem Map</span>
+        </div>
+        <div class="subtitle">
+          基于宏观周期、生态结构、利润迁移、能量流和信息优势，对
+          <strong>中国 SaaS 行业</strong> 在 2025–2026 年的生态做系统性拆解。
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-chip">
+            <span class="label">Macro Cycle Score</span>
+            <span class="value">6 / 10</span>
+            <span class="pill">Favorable</span>
+          </div>
+          <div class="metric-chip">
+            <span class="label">Overall Ecosystem</span>
+            <span class="value">6 / 10</span>
+            <span class="pill">Selective</span>
+          </div>
+          <div class="metric-chip">
+            <span class="label">Top Growth</span>
+            <span class="value">AI-native SaaS</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-primary" data-scroll="#profit">
+            查看利润迁移雷达
+            <span style="font-size:14px;">↗</span>
+          </button>
+          <button class="btn-ghost" data-scroll="#nodes">
+            快速浏览投资节点
+          </button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-chart-shell">
+          <div class="hero-chart-header">
+            <div>
+              <div class="hero-chart-title">Macro – Ecosystem Radar</div>
+              <div class="hero-chart-sub">Macro cycle · Ecosystem · Energy · Info · Value</div>
+            </div>
+            <div class="hero-chart-tabs">
+              <button class="hero-chart-tab active" data-mode="scores">综合评分</button>
+              <button class="hero-chart-tab" data-mode="macro">宏观维度</button>
+            </div>
+          </div>
+          <canvas id="overallRadar" height="180"></canvas>
+          <div class="hero-chart-footnote">
+            <span>评分范围：0–10，6 代表「有结构性机会」，8+ 为「强 Alpha 区」</span>
+            <span class="badge">Data Source: Industry Ecosystem Map (2025–2026)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dimension 1: Macro Cycle -->
+    <section id="macro">
+      <div class="section-label">Dimension 1</div>
+      <div class="section-headline">
+        <h2 class="section-title">宏观周期 · Liquidity / Demand / Policy</h2>
+        <div class="section-tag">Macro Cycle Score：6 / 10 · Favorable</div>
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <h3>宏观环境拆解</h3>
+          <p>
+            PBOC 自 2024 年末起转向温和宽松，LPR 下调 10–25bps、RRR 降准，以及针对科技行业的定向信贷支持，
+            形成对成长资产「方向性友好」的流动性环境。
+          </p>
+          <p>
+            行业需求处于 <strong>复苏 / 早期扩张</strong> 阶段，AI-native SaaS、政务数字化和制造业 ERP
+            是主要亮点；但整体增速（头部 15–20% YoY）显著低于 40–60% 的前周期高点。
+          </p>
+          <p>
+            政策层面，「数字中国」战略、AI+ 产业政策与 SOE 数字化改造共同构成强政策尾风，
+            同时 PIPL / DSL 等数据安全法规又带来合规驱动的 SaaS 需求。
+          </p>
+
+          <div class="chip-row">
+            <span class="score-pill">
+              <span>Liquidity</span>
+              <span class="value">6 / 10</span>
+              <span class="trend">MODERATE EASING</span>
+            </span>
+            <span class="score-pill">
+              <span>Demand Cycle</span>
+              <span class="value">5 / 10</span>
+              <span class="trend">RECOVERY</span>
+            </span>
+            <span class="score-pill">
+              <span>Policy</span>
+              <span class="value">7 / 10</span>
+              <span class="trend">TAILWIND</span>
+            </span>
+          </div>
+
+          <ul class="info-list">
+            <li>
+              <span class="info-bullet"></span>
+              <span>整体宏观结论：<strong>Favorable</strong>，适合精选成长与平台类资产，而非全面进攻。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span>关键风险：数据本地化等要求加大多云 / 跨境 SaaS 的合规与交付摩擦。</span>
+            </li>
+          </ul>
+        </article>
+
+        <aside class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Macro Sub-scores</div>
+            <div class="chart-card-meta">Liquidity vs Demand vs Policy</div>
+          </div>
+          <canvas id="macroBar" height="170"></canvas>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#4f8cff;"></span> 流动性：6/10</span>
+            <span><span class="legend-dot" style="background:#ffb347;"></span> 行业需求周期：5/10</span>
+            <span><span class="legend-dot" style="background:#9ee0b4;"></span> 政策环境：7/10</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dimension 2: Ecosystem Structure -->
+    <section id="ecosystem">
+      <div class="section-label">Dimension 2</div>
+      <div class="section-headline">
+        <h2 class="section-title">生态结构 · 从需求到资源五层图</h2>
+        <div class="section-tag">Platform layer 为核心控制点</div>
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <h3>五层生态：谁控制入口、谁掌握资源？</h3>
+          <p>
+            需求层以 <strong>SMEs + 大企业 + SOEs + 政府</strong> 为主，2025 年 TAM 约 ¥300–400B，
+            但需求高度向金融、制造、零售、医疗等垂直集中，SME 对 SaaS 的付费意愿长期偏弱。
+          </p>
+          <p>
+            平台层由 <strong>钉钉 / 飞书 + 头部云厂商</strong> 控制企业协同与账户体系，被视为「企业 OS」；
+            谁掌握协同平台，谁就掌握分发渠道和平台税权利。
+          </p>
+          <p>
+            供给链层高度碎片化，ISV 与集成商众多而分散，云厂商市集正在整合但尚未形成绝对锁喉点。
+          </p>
+
+          <div class="chip-row">
+            <span class="chip">Demand Layer · Score 6/10</span>
+            <span class="chip">Platform Layer · Score 7/10</span>
+            <span class="chip">Core Tech Layer · Score 5/10</span>
+            <span class="chip">Supply Chain · Score 4/10</span>
+            <span class="chip">Resource Layer · Score 6/10</span>
+          </div>
+
+          <ul class="info-list">
+            <li>
+              <span class="info-bullet"></span>
+              <span><strong>关键洞见：</strong> 企业协同 OS（钉钉 / 飞书）是当前最具战略价值的控制点。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span>资源层的 GPU 算力 + 企业历史数据 + AI 人才，是支撑 AI-native SaaS 的「稀缺基础设施」。</span>
+            </li>
+          </ul>
+        </article>
+
+        <aside class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Ecosystem Layer Scores</div>
+            <div class="chart-card-meta">5-layer stack view</div>
+          </div>
+          <canvas id="ecosystemRadar" height="190"></canvas>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#4f8cff;"></span> Demand · 6</span>
+            <span><span class="legend-dot" style="background:#ff6f61;"></span> Platform · 7</span>
+            <span><span class="legend-dot" style="background:#ffd166;"></span> Core Tech · 5</span>
+            <span><span class="legend-dot" style="background:#9e9eff;"></span> Supply Chain · 4</span>
+            <span><span class="legend-dot" style="background:#9ee0b4;"></span> Resource · 6</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dimension 3: Profit Migration -->
+    <section id="profit">
+      <div class="section-label">Dimension 3</div>
+      <div class="section-headline">
+        <h2 class="section-title">利润迁移雷达 · 从应用到平台与 AI 基础设施</h2>
+        <div class="section-tag">Platform tax 模式正在形成</div>
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <h3>利润正往哪里迁移？</h3>
+          <p>
+            在 AI 降低构建功能性 SaaS 成本、云平台集中分发权的双重作用下，利润正在
+            <strong>从应用层 SaaS 迁移到平台 / OS 层及 AI 基础设施层</strong>。
+          </p>
+          <p>
+            Demand 层议价能力增强、利润有限；Supply Chain 层则受云厂商直销挤压，SI / 渠道商利润被持续压缩。
+          </p>
+
+          <div class="toggle-row" id="profitToggleRow">
+            <button class="toggle-btn active" data-profit-view="trend">按利润趋势查看</button>
+            <button class="toggle-btn" data-profit-view="direction">按迁移方向查看</button>
+          </div>
+
+          <ul class="info-list" id="profitInfoTrend">
+            <li>
+              <span class="info-bullet"></span>
+              <span>Platform Layer 利润趋势 <strong>8/10 · 上升</strong>——企业 OS 化 + 平台税模式显现。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span>Core Tech Layer <strong>6/10 · 上升</strong>——AI-native SaaS 获得溢价，传统 ERP 面临压缩。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span>Supply Chain <strong>3/10 · 下行</strong>——集成商与经销商利润被云直销模式侵蚀。</span>
+            </li>
+          </ul>
+
+          <ul class="info-list" id="profitInfoDirection" style="display:none;">
+            <li>
+              <span class="info-bullet"></span>
+              <span>价值迁移路径：<strong>本地硬件 / on-prem → Cloud SaaS → AI-native SaaS + 平台层</strong>。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span>未来关键：谁能同时掌握 <strong>企业 OS 层 + AI 模型 / 基础设施层</strong>，谁就掌握下一轮利润池。</span>
+            </li>
+          </ul>
+        </article>
+
+        <aside class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Profit Trend By Layer</div>
+            <div class="chart-card-meta">0–10 · Arrow = direction</div>
+          </div>
+          <canvas id="profitRadar" height="190"></canvas>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dimension 4: Energy Flow -->
+    <section id="energy">
+      <div class="section-label">Dimension 4</div>
+      <div class="section-headline">
+        <h2 class="section-title">能量流 / 现金流 · 谁在付钱、钱往哪里走？</h2>
+        <div class="section-tag">Energy Flow Score：6 / 10</div>
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <h3>需求来源与增速</h3>
+          <p>
+            60–70% 收入来自 <strong>大企业 + SOEs</strong>，尽管它们只占整体客户数量的少数；
+            SME 虽然数量庞大，但 ARPU 低且 churn 高。
+          </p>
+          <p>
+            整体市场增速约 15–20% YoY，其中 AI-native SaaS 子板块 40–60% 高速增长（基数较小），
+            传统 ERP / OA 保持 5–10% 的中低速。
+          </p>
+          <p>
+            资本显著从「泛 SaaS」撤出，集中于 <strong>AI-native 垂直 SaaS + 企业 AI 基础设施 + xinchuang 合规</strong>。
+          </p>
+
+          <div class="chip-row">
+            <span class="chip">Demand Source：Large enterprises & SOEs</span>
+            <span class="chip">Overall Growth：15–20% YoY</span>
+            <span class="chip">AI-native：40–60% YoY</span>
+          </div>
+        </article>
+
+        <aside class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Growth Velocity</div>
+            <div class="chart-card-meta">Overall vs AI-native vs Legacy</div>
+          </div>
+          <canvas id="growthBar" height="170"></canvas>
+          <div class="chart-legend">
+            <span><span class="legend-dot" style="background:#4f8cff;"></span> Overall：15–20%</span>
+            <span><span class="legend-dot" style="background:#ff6f61;"></span> AI-native：40–60%</span>
+            <span><span class="legend-dot" style="background:#9ee0b4;"></span> Traditional ERP/OA：5–10%</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dimension 5: Information Flow -->
+    <section id="info">
+      <div class="section-label">Dimension 5</div>
+      <div class="section-headline">
+        <h2 class="section-title">信息优势 · 数据控制 + 网络效应 + 技术门槛</h2>
+        <div class="section-tag">信息优势领袖：平台层 + 传统 ERP</div>
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <h3>谁真正掌握「信息防御力」？</h3>
+          <p>
+            Kingdee / Yonyou 等 ERP 老玩家掌握了十年以上的企业历史财务 / 运营数据，几乎不可迁移，
+            构成极强锁定；而 Alibaba / Tencent 等云平台则掌握大规模行为与交易数据。
+          </p>
+          <p>
+            真正具备明显网络效应的是 <strong>协同平台（钉钉 / 飞书）</strong> 与逐步成型的 ISV 生态，
+            垂直 SaaS 本身的直接网络效应相对有限。
+          </p>
+          <p>
+            技术门槛来自 <strong>自研模型 + Ascend/PanGu 等本土 AI 堆栈 + 在专有数据上微调</strong>，
+            尤其是在政府 / 国防场景。
+          </p>
+        </article>
+
+        <aside class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Information Advantage Scores</div>
+            <div class="chart-card-meta">Data · Network · Tech · Supply Chain</div>
+          </div>
+          <canvas id="infoRadar" height="190"></canvas>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dimension 6: Value Nodes -->
+    <section id="nodes">
+      <div class="section-label">Dimension 6</div>
+      <div class="section-headline">
+        <h2 class="section-title">价值排名与投资节点 · 从入口、标准到核心节点</h2>
+        <div class="section-tag">未来利润池：Platform OS + AI-native 垂直</div>
+      </div>
+
+      <div class="section-grid">
+        <article class="card">
+          <h3>价值排名 Top 5</h3>
+          <ul class="info-list">
+            <li>
+              <span class="info-bullet"></span>
+              <span><strong>1. Entry Point（平台入口）</strong>：钉钉 + 飞书，正成为「中国企业版 Windows」，投资评分 8/10。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span><strong>2. Standard Setter</strong>：华为云 + xinchuang 认证机构，在政企 SaaS 中设定技术标准，评分 7/10。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span><strong>3. Core Node</strong>：金蝶 + AI-native 垂直 SaaS（医疗 / 法律 / 制造），评分 7/10。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span><strong>4. Complement</strong>：用友、Moka、北森等，功能完备但受平台去中介化风险，评分 5/10。</span>
+            </li>
+            <li>
+              <span class="info-bullet"></span>
+              <span><strong>5. Commodity</strong>：通用 OA、低端 CRM、基础 HR SaaS，易被平台打包为免费组件，评分 2/10。</span>
+            </li>
+          </ul>
+
+          <div class="chip-row">
+            <span class="chip">Top Node：Kingdee（金蝶国际）</span>
+            <span class="chip">Theme：AI-native Vertical SaaS</span>
+            <span class="chip">Theme：Feishu / DingTalk Ecosystem</span>
+            <span class="chip">Theme：Xinchuang Compliance</span>
+          </div>
+        </article>
+
+        <aside class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">Investment Scores</div>
+            <div class="chart-card-meta">1–5 ranking</div>
+          </div>
+          <canvas id="investmentBar" height="190"></canvas>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 总结 -->
+    <section>
+      <div class="footer-note">
+        <p>
+          <strong>战略结论：</strong>
+          避免泛应用层 SaaS 暴露，聚焦
+          <strong>企业 OS / 平台层（钉钉 / 飞书生态）+ AI-native 垂直 SaaS（拥有专有数据护城河）</strong>，
+          这是在「Agentic AI 降低功能型软件门槛」背景下，下一轮利润池正在形成的两大关键节点。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 平滑滚动
+    document.querySelectorAll("[data-scroll]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.querySelector(btn.getAttribute("data-scroll"));
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // 全局 Chart 配置
+    Chart.defaults.color = "#a9b3e0";
+    Chart.defaults.font.family = "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif";
+    Chart.defaults.plugins.legend.display = false;
+
+    // 1. Hero 综合 Radar（两种模式切换）
+    const overallCtx = document.getElementById("overallRadar").getContext("2d");
+    const overallDataScores = {
+      labels: ["Macro", "Ecosystem", "Profit", "Energy", "Information", "Value"],
+      data: [6, 6, 7, 6, 6, 6]
+    };
+    const overallDataMacro = {
+      labels: ["Liquidity", "Demand", "Policy", "Macro Verdict"],
+      data: [6, 5, 7, 6]
+    };
+
+    let overallRadarChart = new Chart(overallCtx, {
+      type: "radar",
+      data: {
+        labels: overallDataScores.labels,
+        datasets: [{
+          data: overallDataScores.data,
+          backgroundColor: "rgba(79,140,255,0.18)",
+          borderColor: "rgba(171,199,255,0.9)",
+          borderWidth: 1.8,
+          pointRadius: 2.8,
+          pointBackgroundColor: "#ffb3a5",
+          pointBorderWidth: 0,
+          pointHoverRadius: 4
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { stepSize: 2, display: false },
+            angleLines: { color: "rgba(90,110,170,0.45)" },
+            grid: { color: "rgba(90,110,170,0.45)" },
+            pointLabels: {
+              font: { size: 10, weight: "500" },
+              color: "#d3ddff"
+            }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.label}: ${ctx.formattedValue}/10`
+            }
+          }
+        },
+        elements: {
+          line: { tension: 0.2 }
+        }
+      }
+    });
+
+    document.querySelectorAll(".hero-chart-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".hero-chart-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const mode = tab.getAttribute("data-mode");
+
+        if (mode === "scores") {
+          overallRadarChart.data.labels = overallDataScores.labels;
+          overallRadarChart.data.datasets[0].data = overallDataScores.data;
+        } else {
+          overallRadarChart.data.labels = overallDataMacro.labels;
+          overallRadarChart.data.datasets[0].data = overallDataMacro.data;
+        }
+        overallRadarChart.update();
+      });
+    });
+
+    // 2. 宏观条形图
+    const macroCtx = document.getElementById("macroBar").getContext("2d");
+    new Chart(macroCtx, {
+      type: "bar",
+      data: {
+        labels: ["Liquidity State", "Demand Cycle", "Policy Environment"],
+        datasets: [{
+          data: [6, 5, 7],
+          backgroundColor: [
+            "rgba(79,140,255,0.8)",
+            "rgba(255,179,71,0.8)",
+            "rgba(158,224,180,0.9)"
+          ],
+          borderRadius: 6,
+          maxBarThickness: 24
+        }]
+      },
+      options: {
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10 } }
+          },
+          y: {
+            min: 0,
+            max: 10,
+            ticks: {
+              stepSize: 2,
+              font: { size: 9 }
+            },
+            grid: { color: "rgba(76,95,160,0.45)", drawBorder: false }
+          }
+        }
+      }
+    });
+
+    // 3. 生态 Radar
+    const ecoCtx = document.getElementById("ecosystemRadar").getContext("2d");
+    new Chart(ecoCtx, {
+      type: "radar",
+      data: {
+        labels: ["Demand", "Platform", "Core Tech", "Supply Chain", "Resource"],
+        datasets: [{
+          data: [6, 7, 5, 4, 6],
+          backgroundColor: "rgba(79,140,255,0.18)",
+          borderColor: "rgba(255,179,165,0.9)",
+          borderWidth: 1.8,
+          pointRadius: 2.8,
+          pointBackgroundColor: "#ffb3a5",
+          pointBorderWidth: 0,
+          pointHoverRadius: 4
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { stepSize: 2, display: false },
+            angleLines: { color: "rgba(90,110,170,0.45)" },
+            grid: { color: "rgba(90,110,170,0.45)" },
+            pointLabels: { font: { size: 10 }, color: "#dde4ff" }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.label}: ${ctx.formattedValue}/10`
+            }
+          }
+        }
+      }
+    });
+
+    // 4. 利润迁移 Radar
+    const profitCtx = document.getElementById("profitRadar").getContext("2d");
+    new Chart(profitCtx, {
+      type: "radar",
+      data: {
+        labels: ["Demand", "Platform", "Core Tech", "Supply Chain", "Resource"],
+        datasets: [{
+          data: [4, 8, 6, 3, 7],
+          backgroundColor: "rgba(255,111,97,0.16)",
+          borderColor: "rgba(255,190,155,0.95)",
+          borderWidth: 1.8,
+          pointRadius: 3,
+          pointBackgroundColor: "#ffb3a5",
+          pointBorderWidth: 0,
+          pointHoverRadius: 4
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { display: false },
+            angleLines: { color: "rgba(108,118,176,0.45)" },
+            grid: { color: "rgba(108,118,176,0.45)" },
+            pointLabels: { font: { size: 10 }, color: "#e7ecff" }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.label}: ${ctx.formattedValue}/10`
+            }
+          }
+        }
+      }
+    });
+
+    // 5. 增速条形图
+    const growthCtx = document.getElementById("growthBar").getContext("2d");
+    new Chart(growthCtx, {
+      type: "bar",
+      data: {
+        labels: ["Overall", "AI-native SaaS", "Traditional ERP/OA"],
+        datasets: [{
+          data: [17, 50, 8], // 取中枢值表示百分比
+          backgroundColor: [
+            "rgba(79,140,255,0.8)",
+            "rgba(255,111,97,0.9)",
+            "rgba(158,224,180,0.9)"
+          ],
+          borderRadius: 6,
+          maxBarThickness: 24
+        }]
+      },
+      options: {
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10 } }
+          },
+          y: {
+            min: 0,
+            max: 60,
+            ticks: {
+              callback: v => v + "%",
+              stepSize: 10,
+              font: { size: 9 }
+            },
+            grid: { color: "rgba(76,95,160,0.45)", drawBorder: false }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: ctx => ctx.formattedValue + "%"
+            }
+          }
+        }
+      }
+    });
+
+    // 6. 信息优势 Radar
+    const infoCtx = document.getElementById("infoRadar").getContext("2d");
+    new Chart(infoCtx, {
+      type: "radar",
+      data: {
+        labels: ["Data Control", "Network Effects", "Tech Barriers", "Supply Chain Intelligence"],
+        datasets: [{
+          data: [7, 5, 5, 4],
+          backgroundColor: "rgba(79,140,255,0.18)",
+          borderColor: "rgba(171,199,255,0.9)",
+          borderWidth: 1.8,
+          pointRadius: 2.8,
+          pointBackgroundColor: "#ffb3a5",
+          pointBorderWidth: 0,
+          pointHoverRadius: 4
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            min: 0,
+            max: 10,
+            ticks: { display: false },
+            angleLines: { color: "rgba(90,110,170,0.45)" },
+            grid: { color: "rgba(90,110,170,0.45)" },
+            pointLabels: { font: { size: 10 }, color: "#dde4ff" }
+          }
+        },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: ctx => `${ctx.label}: ${ctx.formattedValue}/10`
+            }
+          }
+        }
+      }
+    });
+
+    // 7. 投资节点条形图
+    const investCtx = document.getElementById("investmentBar").getContext("2d");
+    new Chart(investCtx, {
+      type: "bar",
+      data: {
+        labels: [
+          "Entry Point",
+          "Standard Setter",
+          "Core Node",
+          "Complement",
+          "Commodity"
+        ],
+        datasets: [{
+          data: [8, 7, 7, 5, 2],
+          backgroundColor: [
+            "rgba(79,140,255,0.9)",
+            "rgba(255,179,71,0.9)",
+            "rgba(158,224,180,0.9)",
+            "rgba(159,160,255,0.9)",
+            "rgba(120,130,170,0.8)"
+          ],
+          borderRadius: 7,
+          maxBarThickness: 26
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        scales: {
+          x: {
+            min: 0,
+            max: 10,
+            ticks: {
+              stepSize: 2,
+              font: { size: 9 }
+            },
+            grid: { color: "rgba(76,95,160,0.42)", drawBorder: false }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 10 } }
+          }
+        }
+      }
+    });
+
+    // 利润迁移说明文案切换
+    const profitToggleButtons = document.querySelectorAll("#profitToggleRow .toggle-btn");
+    const profitInfoTrend = document.getElementById("profitInfoTrend");
+    const profitInfoDirection = document.getElementById("profitInfoDirection");
+
+    profitToggleButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        profitToggleButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const view = btn.getAttribute("data-profit-view");
+        if (view === "trend") {
+          profitInfoTrend.style.display = "";
+          profitInfoDirection.style.display = "none";
+        } else {
+          profitInfoTrend.style.display = "none";
+          profitInfoDirection.style.display = "";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
